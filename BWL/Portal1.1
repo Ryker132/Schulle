@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BWL für Maschinenbau - Lernportal</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; padding:0; background:#f8f9fa; color:#333; }
+        header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color:white; padding:1.5rem; text-align:center; }
+        .module-selector { padding:15px; background:#1e40af; color:white; text-align:center; }
+        select { padding:10px 15px; font-size:1.1em; border-radius:8px; width:320px; }
+        nav { background:#3b82f6; padding:12px; text-align:center; position:sticky; top:0; z-index:100; }
+        nav a { color:white; margin:0 12px; text-decoration:none; font-weight:bold; }
+        nav a:hover { text-decoration:underline; }
+        .container { max-width:1250px; margin:30px auto; padding:20px; }
+        .chapter { margin-bottom:60px; padding:30px; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+        .grafik { background:#f1f5f9; padding:20px; margin:20px 0; border:2px solid #3b82f6; border-radius:10px; font-family:monospace; white-space:pre; overflow:auto; }
+        .highlight { background:#dbeafe; padding:20px; border-left:8px solid #3b82f6; border-radius:8px; margin:25px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BWL für Maschinenbau & Fahrzeugtechnik</h1>
+        <p>Lernportal - Prof. Dr.-Ing. Armin Wittmann</p>
+    </header>
+
+    <!-- Modul-Auswahl -->
+    <div class="module-selector">
+        <strong>Modul auswählen: </strong>
+        <select id="moduleSelect" onchange="loadModule()">
+            <option value="1">Modul 1 – Unternehmensorganisation</option>
+            <option value="2">Modul 2.1 – Unternehmensführung</option>
+            <option value="3">Modul 2.2 – Personalmanagement</option>
+            <option value="4">Modul 3 – Unternehmens-, Produkt- & Produktionsplanung</option>
+            <option value="5">Modul 4 – Materialwirtschaft und Logistik</option>
+            <option value="6">Modul 5 – Einführung in das Rechnungswesen</option>
+            <option value="7">Modul 6 – Grundlagen der Statistik</option>
+        </select>
+    </div>
+
+    <nav id="navigation">
+        <!-- Wird dynamisch gefüllt -->
+    </nav>
+
+    <div class="container" id="content">
+        <!-- Hier wird der Inhalt des ausgewählten Moduls eingefügt -->
+    </div>
+
+<script>
+// ==================== MODUL-DATEN ====================
+const modules = {
+    1: {
+        title: "Modul 1 – Unternehmensorganisation",
+        nav: `
+            <a href="#uebersicht">Übersicht</a>
+            <a href="#kapitel1">Kap. 1</a>
+            <a href="#kapitel2">Kap. 2</a>
+            <a href="#kapitel3">Kap. 3</a>
+            <a href="#kapitel4">Kap. 4</a>
+            <a href="#zusammenfassung">Zusammenfassung</a>
+            <a href="#quiz">Quiz</a>
+        `,
+        content: `
+        <section id="uebersicht">
+            <h2>1. Übersicht Modul 1</h2>
+            <div class="chapter">
+                <h3>Lernziele</h3>
+                <ul>
+                    <li>Verstehen von Zielen und Eigenschaften von Unternehmen</li>
+                    <li>Grundlagen der Organisation (Aufbau + Ablauf)</li>
+                    <li>Klassische und moderne Organisationsformen</li>
+                    <li>Unternehmensorganisation 4.0 und digitale Transformation</li>
+                </ul>
+
+                <h3>Kapitelstruktur</h3>
+                <table style="width:100%; border-collapse: collapse;">
+                    <tr><th>Kapitel</th><th>Thema</th><th>Status</th></tr>
+                    <tr><td>1</td><td>Eigenschaften, Ziele und Einteilung eines Unternehmens</td><td>✅ Fertig</td></tr>
+                    <tr><td>2</td><td>Grundlagen der Organisation</td><td>✅ Fertig</td></tr>
+                    <tr><td>3</td><td>Organisationsformen</td><td>✅ Fertig</td></tr>
+                    <tr><td>4</td><td>Unternehmensorganisation 4.0</td><td>⬜ Noch ausstehend</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="kapitel1" class="chapter">
+            <h2>Kapitel 1 – Eigenschaften, Ziele und Einteilung eines Unternehmens</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Verstehen, was ein Unternehmen ausmacht, welche Ziele es verfolgt und wie Unternehmen eingeteilt werden.
+            </div>
+
+            <h3>1.1 Was ist ein Unternehmen?</h3>
+            <p>Ein Unternehmen ist eine <strong>wirtschaftlich-technische Einheit</strong>, die Güter und Dienstleistungen produziert und auf dem Markt absetzt, um damit Ziele zu erreichen.</p>
+
+            <h4>Wichtige Eigenschaften eines Unternehmens</h4>
+            <div class="grafik">
+Komplexität     → viele vernetzte Teile
+Dynamik         → ständig in Veränderung
+Offenheit       → Austausch mit der Umwelt
+Produktivität   → erzeugt Wert
+Marktgerichtet  → orientiert sich am Kunden
+Autonomie       → trifft eigene Entscheidungen
+            </div>
+
+            <h3>1.2 Das Unternehmensumfeld</h3>
+            <ul>
+                <li><strong>Makroumfeld (PESTEL)</strong>: Politisch, Ökonomisch, Sozial, Technologisch, Ökologisch, Legal</li>
+                <li><strong>Mikroumfeld</strong>: Kunden, Lieferanten, Wettbewerber, Kapitalgeber</li>
+            </ul>
+
+            <h3>1.3 Ziele eines Unternehmens</h3>
+            <table>
+                <tr><th>Bereich</th><th>Kurzfristig</th><th>Mittelfristig</th><th>Langfristig</th></tr>
+                <tr><td><strong>Ökonomisch</strong></td><td>Liquidität, Gewinn</td><td>Umsatz, Marktanteil</td><td>Unternehmenswert, Wettbewerbsfähigkeit</td></tr>
+                <tr><td><strong>Ökologisch</strong></td><td>Ressourceneffizienz</td><td>Umweltzertifizierung</td><td>Nachhaltigkeit</td></tr>
+                <tr><td><strong>Sozial</strong></td><td>Motivation, Arbeitszufriedenheit</td><td>Mitarbeiterentwicklung</td><td>Attraktiver Arbeitgeber</td></tr>
+            </table>
+
+            <h3>1.4 Einteilung von Unternehmen</h3>
+            
+            <h4>a) Nach Größe (EU-Definition)</h4>
+            <table>
+                <tr><th>Kategorie</th><th>Mitarbeiter</th><th>Umsatz (Mio. €)</th><th>Bilanzsumme (Mio. €)</th></tr>
+                <tr><td>Kleinstunternehmen</td><td>≤ 9</td><td>≤ 2</td><td>≤ 2</td></tr>
+                <tr><td>Kleinunternehmen</td><td>≤ 49</td><td>≤ 10</td><td>≤ 10</td></tr>
+                <tr><td><strong>Mittelgroßes Unternehmen</strong></td><td><strong>≤ 249</strong></td><td><strong>≤ 50</strong></td><td><strong>≤ 43</strong></td></tr>
+                <tr><td>Großunternehmen</td><td>> 249</td><td>> 50</td><td>> 43</td></tr>
+            </table>
+
+            <h4>b) Nach Fertigungsart</h4>
+            <ul>
+                <li>Einzelfertigung (z. B. Sondermaschinenbau)</li>
+                <li>Serienfertigung</li>
+                <li>Massenfertigung (z. B. Automobil)</li>
+            </ul>
+
+            <h4>c) Nach Rechtsform</h4>
+            <ul>
+                <li>Einzelunternehmen</li>
+                <li>Personengesellschaften (GbR, OHG, KG)</li>
+                <li>Kapitalgesellschaften (GmbH, AG, SE)</li>
+            </ul>
+
+            <h3>1.5 Standortfaktoren</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th style="width:50%; background:#1e40af; color:white;">Harte Standortfaktoren</th>
+                    <th style="width:50%; background:#1e40af; color:white;">Weiche Standortfaktoren</th>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">
+                        • Verkehrsanbindung<br>
+                        • Steuern & Abgaben<br>
+                        • Subventionen<br>
+                        • Lohnkosten<br>
+                        • Flächenverfügbarkeit<br>
+                        • Infrastruktur
+                    </td>
+                    <td style="vertical-align: top;">
+                        • Lebensqualität<br>
+                        • Bildungs- und Kulturangebot<br>
+                        • Image der Region<br>
+                        • Mentalität der Bevölkerung<br>
+                        • Soziale Infrastruktur<br>
+                        • Freizeitwert
+                    </td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <strong>Praxis-Tipp für Maschinenbauer:</strong><br>
+                Die meisten mittelständischen Maschinenbauunternehmen in Deutschland sind GmbHs mit 50–250 Mitarbeitern und legen großen Wert auf weiche Standortfaktoren (Fachkräftegewinnung!).
+            </div>
+
+        </section>
+
+        <section id="kapitel2" class="chapter">
+            <h2>Kapitel 2 – Grundlagen der Organisation</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Verstehen, welche Aufgaben eine Organisation erfüllen muss und wie formelle und informelle Strukturen sowie Aufbau- und Ablauforganisation zusammenwirken.
+            </div>
+
+            <h3>2.1 Aufgaben und Anforderungen einer Organisation</h3>
+            
+            <h4>Aufgaben einer Organisation</h4>
+            <ul>
+                <li>Bildung von Stellen, Gruppen und Bereichen</li>
+                <li>Gestaltung von Kommunikationswegen</li>
+                <li>Ausstattung der Aufgabenträger mit Kompetenzen und Verantwortung</li>
+                <li>Gestaltung der Aufbauorganisation</li>
+                <li>Gestaltung der Ablauforganisation</li>
+                <li>Einführung und Dokumentation neuer Systeme</li>
+            </ul>
+
+            <h4>Anforderungen an eine gute Organisation</h4>
+            <div class="grafik">
+Marktorientierung     → Schnelle Anpassung an Kunden und Markt
+Ressourceneffizienz   → Vermeidung von Verschwendung
+Qualifikation + Motivation → Förderung der Mitarbeiter
+Flexibilität + Kontrolle → Veränderungsfähig und steuerbar
+Koordination          → Abstimmung aller Bereiche
+            </div>
+
+            <h3>2.2 Formelle und Informelle Organisation + Aufbau- vs. Ablauforganisation</h3>
+
+            <h4>Vergleich: Formelle vs. Informelle Organisation</h4>
+            <table style="width:100%;">
+                <tr>
+                    <th style="width:50%; background:#1e40af; color:white;">Formelle Organisation</th>
+                    <th style="width:50%; background:#1e40af; color:white;">Informelle Organisation</th>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">
+                        • Offiziell geplant<br>
+                        • Dokumentiert (Organigramm, Stellenbeschreibungen)<br>
+                        • Feste Regeln und Hierarchien<br>
+                        <strong>Vorteil:</strong> Klarheit &amp; Kontrolle
+                    </td>
+                    <td style="vertical-align: top;">
+                        • Entsteht natürlich durch Beziehungen<br>
+                        • Nicht dokumentiert<br>
+                        • Ungeschriebene Regeln<br>
+                        <strong>Vorteil:</strong> Flexibilität &amp; Motivation
+                    </td>
+                </tr>
+            </table>
+
+            <h4>Aufbauorganisation vs. Ablauforganisation</h4>
+            <table style="width:100%;">
+                <tr>
+                    <th style="background:#1e40af; color:white;">Aufbauorganisation</th>
+                    <th style="background:#1e40af; color:white;">Ablauforganisation</th>
+                </tr>
+                <tr>
+                    <td>
+                        • „Wer macht was?“<br>
+                        • Statisches Gerüst (Hierarchie, Abteilungen)<br>
+                        • Wird meist als Organigramm dargestellt
+                    </td>
+                    <td>
+                        • „Wie wird es gemacht?“<br>
+                        • Dynamische Prozesse und Abläufe<br>
+                        • Arbeitsanweisungen, Flowcharts, Prozessbeschreibungen
+                    </td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <strong>Wichtiger Merksatz:</strong><br>
+                Eine gute Organisation braucht <strong>beide</strong> Ebenen: die offizielle Struktur (formell + Aufbau) und die lebendige, menschliche Seite (informell + Ablauf).
+            </div>
+
+            <h4>Wichtige Organisationsprinzipien</h4>
+            <ul>
+                <li><strong>Einheit der Auftragserteilung</strong> → Jeder Mitarbeiter hat nur einen direkten Vorgesetzten</li>
+                <li>Delegation von Aufgaben und Verantwortung</li>
+                <li>Management by Exception (nur Abweichungen eskalieren)</li>
+                <li>Zentralisation vs. Dezentralisation</li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Praxis-Tipp für Maschinenbauer:</strong><br>
+                In Entwicklungsprojekten ist eine gute Ablauforganisation entscheidend (z. B. vom Lastenheft bis zur Serienfreigabe), sonst entstehen teure Schnittstellenprobleme.
+            </div>
+
+        </section>
+
+        <section id="kapitel3" class="chapter">
+            <h2>Kapitel 3 – Organisationsformen</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Die wichtigsten Organisationsformen kennen und verstehen, welche Vor- und Nachteile sie haben – besonders relevant für den Maschinenbau.
+            </div>
+
+            <h3>3.1 Klassische Linien-Organisationsformen</h3>
+
+            <h4>1. Einlinien-Organisation</h4>
+            <div class="grafik">
+Geschäftsführung
+        │
+   ┌────┼────┐
+   │    │    │
+Abt. 1   Abt. 2   Abt. 3
+   │      │       │
+MA     MA      MA
+            </div>
+            <p><strong>Merkmale:</strong> Jeder Mitarbeiter hat <strong>genau einen</strong> Vorgesetzten.</p>
+            <p><strong>Vorteile:</strong> Klare Verantwortung, einfache Kontrolle</p>
+            <p><strong>Nachteile:</strong> Lange Dienstwege, geringe Flexibilität</p>
+
+            <h4>2. Stab-Linien-Organisation (am häufigsten in der Praxis)</h4>
+            <div class="grafik">
+              Stäbe (beratend)
+Controlling ───┐   Personal ───┐   IT ───┐
+               │               │         │
+           Geschäftsführung
+               │
+        ┌──────┼──────┐
+   Produktion   Vertrieb   Konstruktion
+            </div>
+            <p><strong>Merkmale:</strong> Linie (Weisungsbefugnis) + Stäbe (beratend ohne Weisung)</p>
+            <p><strong>Vorteile:</strong> Entlastung der Linienmanager durch Spezialisten</p>
+
+            <h4>3. Mehrlinien-Organisation</h4>
+            <div class="grafik">
+Mitarbeiter
+   ├──► Produktionsleiter
+   ├──► Qualitätsleiter
+   └──► Instandhaltungsleiter
+            </div>
+            <p>Mitarbeiter haben mehrere fachliche Vorgesetzte.</p>
+
+            <h3>3.2 Matrix-Organisation</h3>
+            <div class="grafik">
+                Projekt A     Projekt B     Projekt C
+                   │             │             │
+            ┌──────┼─────────────┼─────────────┼──────┐
+Funktionen  │      │             │             │      │
+Konstruktion│ Fertigung     Montage      Qualität   Einkauf
+            └──────┼─────────────┼─────────────┼──────┘
+                   │             │             │
+               Mitarbeiter werden zwischen Funktion und Projekt geteilt
+            </div>
+            <p><strong>Kernmerkmal:</strong> Jeder Mitarbeiter hat <strong>zwei Vorgesetzte</strong> (funktional + projektbezogen).</p>
+            <p><strong>Sehr wichtig im Maschinenbau!</strong></p>
+
+            <h3>3.3 Projektorganisation</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th>Form</th>
+                    <th>Stärke des Projektleiters</th>
+                    <th>Vorteile</th>
+                    <th>Nachteile</th>
+                </tr>
+                <tr>
+                    <td>Stabprojektorganisation</td>
+                    <td>Schwach</td>
+                    <td>Kaum Veränderung der Linie</td>
+                    <td>Schwache Durchsetzungskraft</td>
+                </tr>
+                <tr>
+                    <td>Reine Projektorganisation</td>
+                    <td>Stark</td>
+                    <td>Hohe Flexibilität</td>
+                    <td>Teuer, Zersplitterung der Linie</td>
+                </tr>
+                <tr>
+                    <td><strong>Matrixprojektorganisation</strong></td>
+                    <td>Mittel bis stark</td>
+                    <td><strong>Beste Ressourcennutzung</strong></td>
+                    <td>Konflikte möglich (zwei Chefs)</td>
+                </tr>
+            </table>
+
+            <h3>Zusammenfassung Organisationsformen</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th>Form</th>
+                    <th>Klarheit</th>
+                    <th>Flexibilität</th>
+                    <th>Konfliktpotenzial</th>
+                    <th>Typische Unternehmensgröße</th>
+                </tr>
+                <tr><td>Einlinien</td><td>★★★★</td><td>★☆☆☆</td><td>★☆☆☆</td><td>Klein / Mittel</td></tr>
+                <tr><td>Stab-Linien</td><td>★★★☆</td><td>★★☆☆</td><td>★★☆☆</td><td>Mittel / Groß</td></tr>
+                <tr><td>Matrix</td><td>★★☆☆</td><td>★★★☆</td><td>★★★☆</td><td>Groß</td></tr>
+                <tr><td><strong>Projekt-Matrix</strong></td><td>★★☆☆</td><td>★★★★</td><td>★★★☆</td><td><strong>Maschinenbau-Projekte</strong></td></tr>
+            </table>
+
+            <div class="highlight">
+                <strong>Praxis-Tipp für Maschinenbauer:</strong><br>
+                In den meisten mittelständischen und großen Maschinenbauunternehmen arbeitest du in einer <strong>Matrix- oder Matrix-Projekt-Organisation</strong>. 
+                Du hast meist einen Fachvorgesetzten (z. B. Konstruktionsleiter) und einen Projektleiter gleichzeitig.
+            </div>
+
+        </section>
+
+        <section id="kapitel4" class="chapter">
+            <h2>Kapitel 4 – Unternehmensorganisation 4.0</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Verstehen, wie Digitalisierung, Vernetzung und neue Arbeitsformen die klassische Organisation verändern – besonders relevant für den Maschinenbau der Zukunft.
+            </div>
+
+            <h3>4.1 Was bedeutet Organisation 4.0?</h3>
+            <p>Unternehmensorganisation 4.0 beschreibt die Anpassung der Unternehmensstruktur an die Herausforderungen der <strong>vierten industriellen Revolution</strong> (Industrie 4.0).</p>
+
+            <div class="grafik">
+Klassische Organisation 3.0          →          Organisation 4.0
+Hierarchisch, starr                  →          Agil, vernetzt, dezentral
+Starre Abteilungen                   →          Interdisziplinäre Teams
+Wenig digitale Unterstützung         →          Vollvernetzt (IoT, KI, Cloud)
+Lange Entscheidungswege              →          Schnelle, datenbasierte Entscheidungen
+            </div>
+
+            <h3>4.2 Wichtige Merkmale der Organisation 4.0</h3>
+            <ul>
+                <li><strong>Agilität</strong> – Schnelle Anpassung an Veränderungen (Scrum, Design Thinking)</li>
+                <li><strong>Dezentralisierung</strong> – Entscheidungen werden näher am Geschehen getroffen</li>
+                <li><strong>Vernetzung</strong> – Digitale Plattformen, Cyber-physische Systeme</li>
+                <li><strong>Interdisziplinäre Teams</strong> – Ingenieure, IT, Vertrieb arbeiten eng zusammen</li>
+                <li><strong>Neue Führungsformen</strong> – Servant Leadership, Shared Leadership</li>
+                <li><strong>Datengetriebene Organisation</strong> – Big Data, KI, Predictive Analytics</li>
+                <li><strong>Flexible Arbeitsmodelle</strong> – Remote Work, Desk-Sharing, New Work</li>
+            </ul>
+
+            <h3>4.3 Vergleich: Traditionell vs. Organisation 4.0</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th style="background:#1e40af; color:white;">Kriterium</th>
+                    <th style="background:#1e40af; color:white;">Traditionell (3.0)</th>
+                    <th style="background:#1e40af; color:white;">Organisation 4.0</th>
+                </tr>
+                <tr>
+                    <td>Hierarchie</td>
+                    <td>Stark ausgeprägt</td>
+                    <td>Flach, agil</td>
+                </tr>
+                <tr>
+                    <td>Entscheidungen</td>
+                    <td>Top-down</td>
+                    <td>Dezentral &amp; datenbasiert</td>
+                </tr>
+                <tr>
+                    <td>Struktur</td>
+                    <td>Starr, abteilungsorientiert</td>
+                    <td>Flexibel, projekt- &amp; prozessorientiert</td>
+                </tr>
+                <tr>
+                    <td>Kommunikation</td>
+                    <td>Hierarchisch</td>
+                    <td>Vernetzte Plattformen (Teams, Slack, etc.)</td>
+                </tr>
+                <tr>
+                    <td>Führung</td>
+                    <td>Befehls- &amp; Kontrollstil</td>
+                    <td>Servant Leadership, Empowerment</td>
+                </tr>
+            </table>
+
+            <h3>4.4 Auswirkungen auf den Maschinenbau</h3>
+            <div class="highlight">
+                <strong>Beispiele aus der Praxis:</strong><br>
+                • Digitale Zwillinge in der Entwicklung<br>
+                • Agile Entwicklungsprozesse (Scrum in der Konstruktion)<br>
+                • Vernetzte Produktion (Smart Factory)<br>
+                • Plattformökonomie (z. B. Maschinen als Service)<br>
+                • Interdisziplinäre „Tiger Teams“ für Innovationsprojekte
+            </div>
+
+            <h3>4.5 Herausforderungen der Organisation 4.0</h3>
+            <ul>
+                <li>Hoher Veränderungswiderstand bei Mitarbeitern</li>
+                <li>Datenschutz und IT-Sicherheit</li>
+                <li>Qualifizierung der Belegschaft (lebenslanges Lernen)</li>
+                <li>Führungskräfte müssen neue Kompetenzen lernen</li>
+                <li>Gefahr der Überforderung durch hohe Komplexität</li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Fazit für Maschinenbauingenieure:</strong><br>
+                Wer heute in der Konstruktion, Entwicklung oder Produktion arbeitet, muss nicht nur technische, sondern auch <strong>organisationale und digitale Kompetenzen</strong> mitbringen. 
+                Die Fähigkeit, in agilen, vernetzten Strukturen zu arbeiten, wird zu einer der wichtigsten Schlüsselqualifikationen.
+            </div>
+
+        </section>
+
+        <section id="zusammenfassung" class="chapter">
+            <h2>Zusammenfassung Modul 1 – Unternehmensorganisation</h2>
+            
+            <div class="highlight">
+                <strong>Kernbotschaft:</strong> Organisation ist das Werkzeug, mit dem Unternehmen ihre Ziele erreichen – besonders wichtig im Maschinenbau.
+            </div>
+
+            <h3>Die 4 großen Themenblöcke</h3>
+            <ul>
+                <li><strong>Kapitel 1:</strong> Unternehmen, Ziele, Umfeld &amp; Einteilung</li>
+                <li><strong>Kapitel 2:</strong> Grundlagen (formell/informell, Aufbau/Ablauf)</li>
+                <li><strong>Kapitel 3:</strong> Klassische und moderne Organisationsformen (Matrix ist entscheidend!)</li>
+                <li><strong>Kapitel 4:</strong> Organisation 4.0 – Agilität, Digitalisierung &amp; New Work</li>
+            </ul>
+
+            <h3>Wichtigste Merksätze</h3>
+            <div class="grafik">
+• Jedes Unternehmen verfolgt mehrdimensionale Ziele (ökonomisch, ökologisch, sozial)
+• Gute Organisation braucht Formell + Informell UND Aufbau + Ablauf
+• Matrix- und Matrix-Projekt-Organisation sind im Maschinenbau Standard
+• Organisation 4.0 = agil, vernetzt, dezentral und datenbasiert
+            </div>
+
+            <div class="highlight">
+                <strong>Fazit für dich als Maschinenbauingenieur:</strong><br>
+                Technisches Wissen allein reicht nicht. Du musst verstehen, in welcher Organisationsform du arbeitest und wie du Prozesse und Teams effektiv gestaltest.
+            </div>
+        </section>
+
+        <section id="quiz" class="chapter">
+            <h2>Verständnis-Quiz – Modul 1</h2>
+            <p><strong>8 Fragen • 2 pro Kapitel • Mit sofortigem Feedback</strong></p>
+            
+            <div id="quizContainer">
+                <div id="questionText" style="font-size:1.25em; margin:25px 0; min-height:90px;"></div>
+                
+                <div id="answers" style="display:grid; gap:12px; margin:25px 0;"></div>
+                
+                <button id="nextBtn" style="display:none; padding:14px 32px; font-size:1.1em; background:#3b82f6; color:white; border:none; border-radius:8px; cursor:pointer; margin-top:15px;">
+                    Nächste Frage →
+                </button>
+                
+                <div id="feedback" style="margin-top:25px; font-size:1.1em; min-height:70px;"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Modul 1 – Unternehmensorganisation • Lernunterlage für Maschinenbau • SS 2025</p>
+        </footer>
+        `
+    },
+        2: {
+        title: "Modul 2.1 – Unternehmensführung",
+        nav: `
+            <a href="#uebersicht">Übersicht</a>
+            <a href="#kapitel1">Kap. 1</a>
+            <a href="#kapitel2">Kap. 2</a>
+            <a href="#kapitel3">Kap. 3</a>
+            <a href="#kapitel4">Kap. 4</a>
+            <a href="#zusammenfassung">Zusammenfassung</a>
+            <a href="#quiz">Quiz</a>
+        `,
+        content: `
+                <section id="uebersicht">
+            <h2>Übersicht Modul 2.1 – Unternehmensführung</h2>
+            <div class="chapter">
+                <h3>Lernziele</h3>
+                <ul>
+                    <li>Den Unterschied zwischen Management und Führung verstehen</li>
+                    <li>Den Führungsprozess (Planung – Organisation – Führung – Kontrolle) kennen</li>
+                    <li>Die verschiedenen Aufgaben und Ebenen der Unternehmensführung verstehen</li>
+                    <li>Erkennen, welche Kompetenzen eine Führungskraft im Maschinenbau heute braucht</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="kapitel1" class="chapter">
+            <h2>Kapitel 1 – Grundlagen der Unternehmensführung</h2>
+            
+            <div class="highlight">
+                <strong>Definition Unternehmensführung:</strong><br>
+                Unternehmensführung umfasst alle Aktivitäten, die notwendig sind, um ein Unternehmen langfristig erfolgreich zu machen – trotz Unsicherheit, Veränderung und Komplexität.
+            </div>
+
+            <h3>1.1 Management vs. Führung – Der wichtige Unterschied</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th style="background:#1e40af; color:white; width:50%;">Management</th>
+                    <th style="background:#1e40af; color:white; width:50%;">Führung (Leadership)</th>
+                </tr>
+                <tr>
+                    <td>„Doing things right“<br>
+                        → Dinge richtig machen</td>
+                    <td>„Doing the right things“<br>
+                        → Die richtigen Dinge machen</td>
+                </tr>
+                <tr>
+                    <td>Fokus: Planung, Organisation, Kontrolle, Effizienz</td>
+                    <td>Fokus: Vision, Motivation, Veränderung, Menschen</td>
+                </tr>
+                <tr>
+                    <td>Mehr administrativ und systembezogen</td>
+                    <td>Mehr emotional und beziehungsbezogen</td>
+                </tr>
+            </table>
+
+            <p><strong>Merke:</strong> Gute Unternehmensführung braucht beides – Management und Führung.</p>
+
+            <h3>1.2 Der Führungsprozess (Managementkreislauf)</h3>
+            <div class="grafik">
+Planung 
+    ↓
+Organisation 
+    ↓
+Personaleinsatz 
+    ↓
+Führung / Motivation 
+    ↓
+Kontrolle 
+    ↑ (zurück zur Planung)
+            </div>
+            <p>Der Prozess ist ein Kreislauf – keine Einbahnstraße. Kontrolle liefert neue Erkenntnisse für die nächste Planung.</p>
+
+            <h3>1.3 Zentrale Aufgaben der Unternehmensführung</h3>
+            <ul>
+                <li><strong>Ziele definieren und strategisch ausrichten</strong> (Was wollen wir langfristig erreichen?)</li>
+                <li><strong>Entscheidungen unter Unsicherheit treffen</strong></li>
+                <li><strong>Ressourcen (Geld, Maschinen, Menschen) optimal einsetzen</strong></li>
+                <li><strong>Mitarbeiter führen, motivieren und entwickeln</strong></li>
+                <li><strong>Veränderungen aktiv gestalten</strong> (z. B. Digitalisierung, neue Produkte)</li>
+                <li><strong>Das Unternehmen nach außen repräsentieren</strong> (Kunden, Banken, Politik)</li>
+            </ul>
+
+            <h3>1.4 Die drei Führungsebenen</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th>Ebene</th>
+                    <th>Bezeichnung</th>
+                    <th>Aufgaben</th>
+                    <th>Beispiel im Maschinenbau</th>
+                </tr>
+                <tr>
+                    <td>Top-Management</td>
+                    <td>Geschäftsführung / Vorstand</td>
+                    <td>Strategie, Vision, Unternehmenspolitik</td>
+                    <td>Geschäftsführer entscheidet über neue Produktlinie</td>
+                </tr>
+                <tr>
+                    <td>Middle-Management</td>
+                    <td>Abteilungs- / Bereichsleiter</td>
+                    <td>Strategie in Maßnahmen umsetzen, Abteilungen koordinieren</td>
+                    <td>Leiter Konstruktion plant Entwicklungsprojekte</td>
+                </tr>
+                <tr>
+                    <td>Lower-Management</td>
+                    <td>Gruppenleiter, Teamleiter, Meister</td>
+                    <td>Direkte Mitarbeiterführung im Alltag</td>
+                    <td>Konstruktionsgruppenleiter führt 8 Ingenieure</td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <strong>Wichtiger Tipp für angehende Maschinenbauingenieure:</strong><br>
+                Die meisten starten im Middle- oder Lower-Management. Technisches Fachwissen reicht nicht mehr aus. 
+                Du musst lernen, Menschen zu führen, Teams zu motivieren und Projekte erfolgreich zu steuern.
+            </div>
+
+        </section>
+
+                <section id="kapitel2" class="chapter">
+            <h2>Kapitel 2 – Führungsstile und Führungsmodelle</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Die wichtigsten Führungsstile kennen, ihre Vor- und Nachteile verstehen und wissen, welcher Stil in welcher Situation (besonders im Maschinenbau) sinnvoll ist.
+            </div>
+
+            <h3>2.1 Klassische Führungsstile</h3>
+            
+            <h4>1. Autoritärer / Patriarchalischer Führungsstil</h4>
+            <div class="grafik">
+Chef entscheidet alles
+        ↓
+Mitarbeiter führen Anweisungen aus
+            </div>
+            <p><strong>Merkmale:</strong> Klare Anweisungen, wenig Mitsprache, hohe Kontrolle</p>
+            <p><strong>Vorteile:</strong> Schnelle Entscheidungen, klare Strukturen</p>
+            <p><strong>Nachteile:</strong> Wenig Motivation, hoher Krankenstand, wenig Innovation</p>
+            <p><strong>Typisch für:</strong> Krisensituationen oder sehr einfache Tätigkeiten</p>
+
+            <h4>2. Kooperativer / Partizipativer Führungsstil</h4>
+            <div class="grafik">
+Chef + Mitarbeiter entscheiden gemeinsam
+            </div>
+            <p><strong>Merkmale:</strong> Mitarbeiter werden einbezogen, Diskussionen, gemeinsame Zielvereinbarung</p>
+            <p><strong>Vorteile:</strong> Hohe Motivation, bessere Ideen, höhere Akzeptanz von Entscheidungen</p>
+            <p><strong>Nachteile:</strong> Entscheidungen dauern länger</p>
+            <p><strong>Typisch für:</strong> Wissensarbeit (Konstruktion, Entwicklung, Projektarbeit)</p>
+
+            <h4>3. Laissez-faire Führungsstil</h4>
+            <p>„Laufen lassen“ – sehr wenig Eingriff des Vorgesetzten.</p>
+            <p><strong>Vorteile:</strong> Hohe Freiheit und Kreativität</p>
+            <p><strong>Nachteile:</strong> Oft Chaos, fehlende Koordination</p>
+            <p><strong>Nur sinnvoll bei:</strong> Sehr erfahrenen, hochmotivierten Teams</p>
+
+            <h3>2.2 Moderne Führungsansätze</h3>
+            <h4>Transformationaler Führungsstil (sehr wichtig!)</h4>
+            <ul>
+                <li>Führungskraft inspiriert und motiviert die Mitarbeiter</li>
+                <li>Vermittelt eine Vision und Sinn der Arbeit</li>
+                <li>Fördert persönliche Weiterentwicklung</li>
+                <li>Hohe emotionale Intelligenz</li>
+            </ul>
+
+            <h4>Servant Leadership (Führung 4.0)</h4>
+            <p>Die Führungskraft sieht sich als Diener des Teams. Ziel ist es, den Mitarbeitern zu helfen, erfolgreich zu sein.</p>
+
+            <h3>2.3 Situativer Führungsstil</h3>
+            <p>Es gibt keinen „besten“ Führungsstil für alle Situationen. Gute Führungskräfte passen ihren Stil an:</p>
+            <ul>
+                <li>Neue Mitarbeiter → eher autoritär / klar anweisend</li>
+                <li>Erfahrene Entwicklungsingenieure → kooperativ / transformational</li>
+                <li>Krisensituation (z. B. Lieferengpass) → eher direktiv</li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Praxis-Tipp für Maschinenbauingenieure:</strong><br>
+                In der Konstruktion und Entwicklung funktioniert der <strong>kooperative / transformationale Stil</strong> am besten. 
+                Hochqualifizierte Ingenieure wollen nicht nur Anweisungen bekommen – sie wollen mitdenken, mitgestalten und verstehen, warum etwas gemacht wird.
+            </div>
+
+        </section>
+
+              <section id="kapitel3" class="chapter">
+            <h2>Kapitel 3 – Die Führungskraft 4.0</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Verstehen, wie sich die Anforderungen an Führungskräfte durch Industrie 4.0, Digitalisierung und agile Arbeitsweisen grundlegend verändert haben – und welche Kompetenzen du als zukünftiger Ingenieur brauchst.
+            </div>
+
+            <h3>3.1 Vom klassischen Vorgesetzten zur Führungskraft 4.0</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th style="background:#1e40af; color:white;">Klassische Führungskraft (bis ca. 2015)</th>
+                    <th style="background:#1e40af; color:white;">Führungskraft 4.0 (heute und Zukunft)</th>
+                </tr>
+                <tr>
+                    <td>Befehle geben und kontrollieren</td>
+                    <td>Vision vermitteln und Mitarbeiter befähigen</td>
+                </tr>
+                <tr>
+                    <td>Wissen = Macht (Wissen zurückhalten)</td>
+                    <td>Wissen teilen = Macht</td>
+                </tr>
+                <tr>
+                    <td>Stabile Umwelt, langfristige Pläne</td>
+                    <td>Hohe Dynamik, schnelle Anpassung</td>
+                </tr>
+                <tr>
+                    <td>Hierarchisch denken</td>
+                    <td>Agil und vernetzt denken</td>
+                </tr>
+                <tr>
+                    <td>Fokus auf Aufgaben</td>
+                    <td>Fokus auf Menschen + Ergebnisse</td>
+                </tr>
+            </table>
+
+            <h3>3.2 Die 6 zentralen Kompetenzen der Führungskraft 4.0</h3>
+            
+            <h4>1. Digitale & Technologische Kompetenz</h4>
+            <p>Verständnis für Industrie 4.0, KI, digitale Zwillinge, IoT, Big Data und Cybersecurity. Du musst nicht alles selbst programmieren können, aber die Auswirkungen auf Prozesse und Menschen verstehen.</p>
+
+            <h4>2. Agile & Veränderungskompetenz</h4>
+            <p>Arbeiten mit Scrum, Kanban, Design Thinking. Schnell iterieren, mit Unsicherheit umgehen und Veränderungen positiv gestalten.</p>
+
+            <h4>3. Emotionale & Soziale Intelligenz</h4>
+            <p>Empathie, aktives Zuhören, Konfliktmanagement, Motivation von hochqualifizierten Ingenieuren.</p>
+
+            <h4>4. Servant Leadership (dienende Führung)</h4>
+            <p>Die Führungskraft dient dem Team. Ziel: Den Mitarbeitern helfen, erfolgreich zu sein – statt sie zu kontrollieren.</p>
+
+            <h4>5. Strategische & Unternehmerische Kompetenz</h4>
+            <p>Ganzheitliches Denken, Geschäftsmodelle verstehen, wirtschaftliche Zusammenhänge erkennen.</p>
+
+            <h4>6. Lebenslanges Lernen & Vorbildfunktion</h4>
+            <p>Selbst offen für Neues sein und dies auch vorleben.</p>
+
+            <h3>3.3 Typische Führungsrollen im Maschinenbau</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th>Rolle</th>
+                    <th>Typische Position</th>
+                    <th>Hauptaufgabe</th>
+                </tr>
+                <tr>
+                    <td>Projektleiter</td>
+                    <td>Projektleitung Neuentwicklung</td>
+                    <td>Termine, Budget, Qualität + Teamführung</td>
+                </tr>
+                <tr>
+                    <td>Technischer Gruppenleiter</td>
+                    <td>Konstruktionsgruppe</td>
+                    <td>Fachliche + disziplinarische Führung von 6–15 Ingenieuren</td>
+                </tr>
+                <tr>
+                    <td>Bereichsleiter</td>
+                    <td>Leiter Entwicklung / Produktion</td>
+                    <td>Strategie, Personalentwicklung, Budgetverantwortung</td>
+                </tr>
+            </table>
+
+            <h3>3.4 Häufige Herausforderungen für Ingenieure als Führungskräfte</h3>
+            <ul>
+                <li>Technisches Expertenwissen vs. Führungsaufgaben („Ich bin doch Ingenieur und kein Sozialarbeiter“)</li>
+                <li>Fachkräftemangel → Mitarbeiter gewinnen und langfristig halten</li>
+                <li>Spagat zwischen klassischen und agilen Arbeitsmethoden</li>
+                <li>Hohe Erwartungen der Generation Y/Z an Führung (Sinn, Feedback, Work-Life-Balance)</li>
+                <li>Druck durch kurze Entwicklungszyklen und hohe Komplexität</li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Wichtigster Praxis-Tipp für Maschinenbauingenieure:</strong><br><br>
+                Die erfolgreichsten Führungskräfte im Maschinenbau sind die, die <strong>technisch exzellent</strong> bleiben <strong>und gleichzeitig</strong> gut mit Menschen arbeiten können. 
+                Wer nur technisch stark ist, bleibt meist Experte. Wer zusätzlich führen kann, wird zum geschätzten Abteilungs- oder Projektleiter.
+            </div>
+
+        </section>
+
+                <section id="kapitel4" class="chapter">
+            <h2>Kapitel 4 – Führung in der Praxis: Herausforderungen und Erfolgsfaktoren</h2>
+            
+            <div class="highlight">
+                <strong>Lernziel:</strong> Praktische Herausforderungen der Führung im Maschinenbau kennen und konkrete Erfolgsstrategien für angehende Führungskräfte lernen.
+            </div>
+
+            <h3>4.1 Typische Führungssituationen im Maschinenbau</h3>
+            <ul>
+                <li>Leitung eines Entwicklungsprojekts mit engen Terminen und hoher technischer Komplexität</li>
+                <li>Führung eines interdisziplinären Teams (Konstrukteure, Berechnungsingenieure, Fertigungsplaner, Einkauf)</li>
+                <li>Umgang mit Fachkräftemangel und hoher Fluktuation</li>
+                <li>Change Management bei der Einführung neuer digitaler Tools (z. B. PLM-System, KI-gestützte Konstruktion)</li>
+            </ul>
+
+            <h3>4.2 Erfolgsfaktoren guter Führung im Ingenieurwesen</h3>
+            <table style="width:100%;">
+                <tr>
+                    <th>Erfolgsfaktor</th>
+                    <th>Beschreibung</th>
+                    <th>Praktischer Tipp</th>
+                </tr>
+                <tr>
+                    <td>Technische Glaubwürdigkeit</td>
+                    <td>Als Ingenieur musst du fachlich respektiert werden</td>
+                    <td>Regelmäßig selbst an technischen Themen dranbleiben</td>
+                </tr>
+                <tr>
+                    <td>Klare Kommunikation</td>
+                    <td>Ziele und Erwartungen verständlich vermitteln</td>
+                    <td>„Warum“ immer erklären (Sinnstiftung)</td>
+                </tr>
+                <tr>
+                    <td>Feedback-Kultur</td>
+                    <td>Regelmäßiges, konstruktives Feedback geben</td>
+                    <td>„Start-Stop-Continue“ Methode nutzen</td>
+                </tr>
+                <tr>
+                    <td>Vertrauen aufbauen</td>
+                    <td>Fehlerkultur statt Schuldkultur</td>
+                    <td>„Fail fast, learn fast“ vorleben</td>
+                </tr>
+            </table>
+
+            <h3>4.3 Häufige Fehler junger Führungskräfte</h3>
+            <ul>
+                <li>Zu viel selbst machen statt delegieren</li>
+                <li>Fehlende Klarheit bei Zielvereinbarungen</li>
+                <li>Konflikte vermeiden statt sie konstruktiv lösen</li>
+                <li>Zu wenig Wert auf die persönliche Entwicklung der Mitarbeiter legen</li>
+            </ul>
+
+            <h3>4.4 Fazit: Die moderne Führungskraft im Maschinenbau</h3>
+            <div class="highlight">
+                Die beste Führungskraft im Maschinenbau ist heute jemand, der:<br><br>
+                • Technisch stark bleibt<br>
+                • Menschen begeistern und entwickeln kann<br>
+                • In agilen Strukturen denken und handeln kann<br>
+                • Veränderung nicht nur managt, sondern aktiv gestaltet
+            </div>
+
+        </section>
+
+            <section id="zusammenfassung" class="chapter">
+            <h2>Zusammenfassung Modul 2.1 – Unternehmensführung</h2>
+            
+            <div class="highlight">
+                <strong>Kernbotschaft:</strong> Gute Führung ist im Maschinenbau mindestens genauso wichtig wie technisches Fachwissen. Wer nur gut konstruieren kann, bleibt Experte. Wer führen kann, wird zum Projekt- oder Abteilungsleiter.
+            </div>
+
+            <h3>Die 4 zentralen Themen des Moduls</h3>
+            <ul>
+                <li><strong>Kapitel 1:</strong> Grundlagen – Management vs. Führung + Führungsprozess</li>
+                <li><strong>Kapitel 2:</strong> Führungsstile (autoritär, kooperativ, transformational, Servant Leadership)</li>
+                <li><strong>Kapitel 3:</strong> Die Führungskraft 4.0 – neue Kompetenzen in Zeiten der Digitalisierung</li>
+                <li><strong>Kapitel 4:</strong> Praktische Herausforderungen und Erfolgsfaktoren im Maschinenbau</li>
+            </ul>
+
+            <h3>Wichtigste Merksätze</h3>
+            <div class="grafik">
+• Management = Dinge richtig machen  
+  Führung   = Die richtigen Dinge machen
+
+• Im Maschinenbau funktioniert kooperativer + transformationaler Stil am besten
+
+• Führungskraft 4.0 muss technisch stark + emotional intelligent + agil sein
+
+• Servant Leadership und klare Kommunikation sind Schlüssel zum Erfolg
+            </div>
+
+            <div class="highlight">
+                <strong>Dein persönlicher Takeaway:</strong><br>
+                Als Maschinenbauingenieur wirst du früher oder später Führungsverantwortung bekommen. 
+                Investiere frühzeitig in deine Führungskompetenzen – das unterscheidet dich von anderen Ingenieuren.
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ ==================== -->
+        <section id="quiz" class="chapter">
+            <h2>Verständnis-Quiz – Modul 2.1 Unternehmensführung</h2>
+            <p><strong>8 Fragen • 2 pro Kapitel</strong></p>
+            
+            <div id="quizContainer">
+                <div id="questionText" style="font-size:1.25em; margin:25px 0; min-height:100px;"></div>
+                <div id="answers" style="display:grid; gap:12px; margin:25px 0;"></div>
+                
+                <button id="nextBtn" style="display:none; padding:14px 32px; font-size:1.1em; background:#3b82f6; color:white; border:none; border-radius:8px; cursor:pointer; margin-top:15px;">
+                    Nächste Frage →
+                </button>
+                
+                <div id="feedback" style="margin-top:25px; font-size:1.1em; min-height:80px;"></div>
+            </div>
+        </section>
+
+        
+
+        `
+    },
+    // Weitere Module können hier später hinzugefügt werden
+};
+
+// ==================== LADEN DES MODULS ====================
+function loadModule() {
+    const selected = document.getElementById('moduleSelect').value;
+    const mod = modules[selected] || modules[1];
+    
+    document.getElementById('navigation').innerHTML = mod.nav;
+    document.getElementById('content').innerHTML = mod.content || `<h2>${mod.title}</h2><p>Inhalt wird gerade vorbereitet...</p>`;
+
+    if (selected === '1') {
+        initQuiz();
+    }
+}
+
+// Erstes Modul laden
+loadModule();
+</script>
+
+</body>
+</html>
